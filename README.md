@@ -21,3 +21,11 @@ pnpm lint
 pnpm test
 pnpm build
 ```
+
+## GitHub Pages preview
+
+```bash
+pnpm build:pages
+```
+
+The static export is written to `out/`. GitHub Actions publishes that folder after a push to `master`.

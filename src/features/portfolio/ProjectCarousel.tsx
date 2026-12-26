@@ -1,6 +1,7 @@
 "use client";
 
 import useEmblaCarousel from "embla-carousel-react";
+import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
 import type { PortfolioProject } from "@/types/portfolio";
 import { BeforeAfterSlider } from "@/features/portfolio/BeforeAfterSlider";
@@ -78,9 +79,9 @@ export function ProjectCarousel({ projects }: { projects: PortfolioProject[] }) 
           <h3 className="mt-2 text-2xl font-bold tracking-tight">{project.title}</h3>
           <p className="mt-2 max-w-xl text-sm leading-6 text-muted">{project.description}</p>
         </div>
-        <a href="/realizacje" className="text-sm font-semibold underline underline-offset-4">
+        <Link href="/realizacje" className="text-sm font-semibold underline underline-offset-4">
           Zobacz wszystkie realizacje ↗
-        </a>
+        </Link>
       </div>
     </div>
   );

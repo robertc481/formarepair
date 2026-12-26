@@ -1,7 +1,8 @@
+import { withBasePath } from "@/lib/utils/paths";
 import type { PortfolioProject } from "@/types/portfolio";
 
-const placeholderBefore = "/images/placeholder-before.svg";
-const placeholderAfter = "/images/placeholder-after.svg";
+const placeholderBefore = withBasePath("/images/placeholder-before.svg");
+const placeholderAfter = withBasePath("/images/placeholder-after.svg");
 
 export const portfolioProjects: PortfolioProject[] = [
   {

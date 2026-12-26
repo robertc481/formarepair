@@ -1,6 +1,7 @@
 "use client";
 
 import { zodResolver } from "@hookform/resolvers/zod";
+import Link from "next/link";
 import { useEffect, useState } from "react";
 import { useForm, useWatch } from "react-hook-form";
 import { cooperationModels, durations, surfaceOptions } from "@/content/services";
@@ -9,6 +10,7 @@ import {
   SERVICE_SELECTION_EVENT,
   type ServiceSelectionDetail,
 } from "@/lib/inquiry/events";
+import { withBasePath } from "@/lib/utils/paths";
 import { inquiryFieldsSchema, type InquiryFields } from "@/lib/validation/inquiry";
 
 export function QuotationForm() {
@@ -60,6 +62,14 @@ export function QuotationForm() {
     setStatus("loading");
     setMessage("");
 
+    if (process.env.NEXT_PUBLIC_STATIC_PREVIEW === "true") {
+      setStatus("success");
+      setMessage(
+        "To jest podgląd strony. Formularz nie wysyła jeszcze zapytań — ta wersja służy tylko do obejrzenia wyglądu na telefonie.",
+      );
+      return;
+    }
+
     const payload = new FormData();
     Object.entries(values).forEach(([key, value]) => {
       if (value) {
@@ -69,7 +79,7 @@ export function QuotationForm() {
     files.forEach((file) => payload.append("photos", file));
 
     try {
-      const response = await fetch("/api/inquiries", {
+      const response = await fetch(withBasePath("/api/inquiries"), {
         method: "POST",
         body: payload,
       });
@@ -158,9 +168,9 @@ export function QuotationForm() {
       </div>
 
       <div className="mt-6 flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
-        <a href="/polityka-prywatnosci" className="text-sm text-muted underline underline-offset-4">
+        <Link href="/polityka-prywatnosci" className="text-sm text-muted underline underline-offset-4">
           Informacja o prywatności
-        </a>
+        </Link>
         <button
           type="submit"
           disabled={status === "loading"}
